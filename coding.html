@@ -304,5 +304,30 @@
 
   <!-- small hidden credit for personality (doesn't affect tests) -->
   <div style="margin-top: 1.2rem; font-size: 0.8rem; color: #8f7e71;">✤ built with curiosity ✤</div>
+    <script>
+    document.getElementById('survey-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Collect form data
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        years_coding: document.getElementById('number').value,
+        how_found: document.getElementById('dropdown').value,
+        experience_level: document.querySelector('input[name="exp_level"]:checked')?.value || 'not selected',
+        tools: Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value),
+        comments: document.getElementById('comments').value
+      };
+      
+      // Log to console (for testing)
+      console.log('Form submitted:', formData);
+      
+      // Show success message
+      alert(`Thanks ${formData.name}! Your response has been recorded.`);
+      
+      // Optionally reset the form
+      // this.reset();
+    });
+  </script>
 </body>
 </html>
